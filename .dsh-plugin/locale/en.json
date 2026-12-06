@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Superpowers",
+    "description": "Adds the Superpowers skill library to DSH with Claude Code-style namespaced invocation: type / and pick a skill such as /superpowers-brainstorming, or let the model load it with the skill tool when the task matches. No parent /superpowers command is required; skills auto-trigger from their descriptions. The bundle adds the using-superpowers bootstrap to the prompt, which increases prompt tokens in every session; it reads the installed skill files only and makes no network requests. Turn the bundle off to remove the skills and the bootstrap. DSH skill names cannot contain \":\", so the bundle uses a \"superpowers-\" prefix."
+  }
+}

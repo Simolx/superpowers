@@ -12,6 +12,7 @@ Superpowers is a complete software development methodology for your coding agent
   - [Codex App](#codex-app)
   - [Codex CLI](#codex-cli)
   - [Cursor](#cursor)
+  - [DeepSeek Harness (DSH)](#deepseek-harness-dsh)
   - [Devin CLI](#devin-cli)
   - [Factory Droid](#factory-droid)
   - [Gemini CLI](#gemini-cli)
@@ -128,6 +129,38 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
   ```
 
 - Or search for "superpowers" in the plugin marketplace.
+
+### DeepSeek Harness (DSH)
+
+Superpowers ships as a DSH bundle in `.dsh-plugin/`.
+
+1. Clone the `dsh` branch (or use an existing checkout of it):
+
+   ```bash
+   git clone --branch dsh https://github.com/Simolx/superpowers.git
+   ```
+
+2. Open **Plugins** in DSH, choose **Add plugin**, and paste the absolute path to
+   the clone's `.dsh-plugin` directory:
+
+   ```text
+   /absolute/path/superpowers/.dsh-plugin
+   ```
+
+3. Confirm the **Superpowers** row is enabled, then open a new session.
+
+Do not enter the GitHub URL directly. pnpm's `path:` install copies only the
+`.dsh-plugin` subdirectory, so the sibling `skills/` directory is missing and
+activation fails. The local directory install links the checkout, keeping
+`skills/` beside the bundle.
+
+Type `/` and pick a `superpowers-*` skill, or type `/superpowers-brainstorming`
+directly. No parent `/superpowers` command is required: the bootstrap loads
+automatically and skills auto-trigger, just as in Claude Code. The bundle
+registers the whole skill library under the `superpowers-` prefix and adds the
+`using-superpowers` bootstrap to the prompt. See
+[docs/README.dsh.md](docs/README.dsh.md) for update, removal, profiles, the
+namespace choice, and limitations.
 
 ### Devin CLI
 

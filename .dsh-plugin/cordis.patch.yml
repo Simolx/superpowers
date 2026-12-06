@@ -1,0 +1,10 @@
+# DSH bundle patch. The row mounts the package's main entry as a Host plugin.
+#
+# The plugin registers every skills/*/SKILL.md as a runtime DSH skill under
+# superpowers-<name> (DSH skill names cannot contain ':') and adds the
+# using-superpowers bootstrap as a prompt section. No parent /superpowers
+# command is required: the native /superpowers-<name> gesture and auto-triggering
+# skills are the entry points.
+- insert:
+    - id: dsh-superpowers
+      name: 'dsh-superpowers'

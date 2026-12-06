@@ -1,0 +1,43 @@
+{
+  "name": "dsh-superpowers",
+  "version": "7.0.2",
+  "description": "Superpowers skills and session bootstrap for DeepSeek Harness (DSH)",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Jesse Vincent",
+    "email": "jesse@fsck.com"
+  },
+  "homepage": "https://github.com/obra/superpowers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/obra/superpowers.git",
+    "directory": ".dsh-plugin"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "superpowers",
+    "skills",
+    "brainstorming",
+    "tdd"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

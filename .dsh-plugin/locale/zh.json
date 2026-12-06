@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Superpowers",
+    "description": "把 Superpowers 技能库接入 DSH，使用类似 Claude Code 的命名空间调用方式：输入 / 选择 /superpowers-brainstorming 等技能，任务匹配时模型也会通过 skill 工具自动加载。不需要先执行 /superpowers 父命令；技能会根据描述自动触发。插件会在提示词中加入 using-superpowers 启动引导，因此每个会话的提示词 token 会增加；它只读取已安装的技能文件，不发起网络请求。关闭插件包会同时移除技能和启动引导。DSH 技能名不能包含冒号，因此统一使用 \"superpowers-\" 前缀。"
+  }
+}
