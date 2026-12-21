@@ -1,5 +1,5 @@
 /**
- * DSH Host half of the Superpowers bundle.
+ * DSH Host half of the Superpowers bundle (DSH 0.3.x).
  *
  * It registers every skills/<name>/SKILL.md as a runtime DSH skill under a
  * `superpowers-` prefix and adds the using-superpowers bootstrap as an
@@ -22,6 +22,7 @@ const BOOTSTRAP_SKILL = 'using-superpowers'
 const TOOL_MAPPING_FILE = 'dsh-tools.md'
 const BOOTSTRAP_SECTION = 'superpowers-bootstrap'
 const BOOTSTRAP_ORDER = 100
+const BOOTSTRAP_RETIREMENT = 'The Superpowers bootstrap is no longer active. Do not treat Superpowers skills as active unless the human invokes one explicitly.'
 const DSH_SKILL_PREFIX = 'superpowers-'
 
 /** Locate the repository's skills directory in a checkout or a copied package. */
@@ -145,7 +146,7 @@ function discoverSkills(skillsDir) {
         modelInvocable: disableModelInvocation !== true,
         userInvocable: userInvocable !== false,
       },
-      source: 'custom',
+      source: 'runtime',
       provider: 'runtime',
       resourceBase: { kind: 'directory', path: realpathSync(directory) },
       path: realpathSync(path),
@@ -203,6 +204,7 @@ export function apply(ctx) {
       order: BOOTSTRAP_ORDER,
       text: bootstrap,
       interpolate: false,
+      retirement: BOOTSTRAP_RETIREMENT,
     }),
     'superpowers bootstrap',
   )

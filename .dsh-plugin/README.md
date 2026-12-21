@@ -1,7 +1,7 @@
 # Superpowers for DeepSeek Harness (DSH)
 
-This bundle brings the Superpowers skill library to DSH with Claude Code-style
-namespaced skills:
+This bundle targets **DSH 0.3.x** (`engines.dsh: ^0.3.0-rc.3`) and brings the
+Superpowers skill library to DSH with Claude Code-style namespaced skills:
 
 - **Every skill is registered as `/superpowers-<name>`.** Type `/` and pick
   `superpowers-brainstorming`, or type `/superpowers-brainstorming` directly.
@@ -64,7 +64,8 @@ git pull
 
 Then turn the **Superpowers** bundle off and on in **Plugins**, or restart DSH.
 Skills are read at activation, so a plain `git pull` does not update a running
-session.
+session. DSH refuses installing a bundle that is already installed; to switch to
+another checkout or version, **Remove** the bundle first and then add it again.
 
 ### Remove
 
@@ -84,6 +85,6 @@ profile that should run Superpowers.
   a running session; reinstall the bundle or restart DSH to publish the change.
 - The `standard`, `ptc`, and `cordis` presets mount `dsh-tool-skill`, so the
   catalog, `skill` tool, and `/superpowers-<name>` gesture work. The `minimal`
-  preset does not; it has no skill catalog, tool, or gesture.
+  and `chat` presets do not; they have no skill catalog, tool, or gesture.
 - Disabling the bundle removes the skills and the prompt section together. It
   does not modify any user files.

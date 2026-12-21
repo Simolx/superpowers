@@ -54,8 +54,11 @@ registry. It must live beside the repository's `skills/` directory.
 
 ### Prerequisites
 
-- DSH Desktop with the **Plugins** page. The install applies to the current
-  profile (`desktop` by default).
+- **DSH 0.3.0-rc.3 or newer** (tested against DSH 0.3.0-rc.4). The bundle declares
+  `engines.dsh: ^0.3.0-rc.3`, so DSH refuses to install or activate it on an
+  incompatible runtime.
+- DSH Desktop with the **Plugins** page, or the `dsh` CLI for another profile.
+  The install applies to the current profile (`desktop` by default).
 - Git and network access for the initial clone.
 - No build step and no `npm install` are required for the bundle itself.
 
@@ -88,6 +91,13 @@ checkout.
 Install the `.dsh-plugin` directory itself, not the repository root. DSH links
 the selected directory, and the plugin then reads the sibling `skills/`
 directory from the clone.
+
+For a non-Desktop profile, the CLI drives the same plugin manager. The local
+path must be absolute:
+
+```bash
+dsh plugin --profile <profile> add /absolute/path/superpowers/.dsh-plugin
+```
 
 ### 3. Verify
 
@@ -138,6 +148,10 @@ The linked files update on disk, but the running Host plugin is a loaded module;
 toggling the bundle reloads it. Skills are read when the bundle activates, so a
 plain `git pull` alone does not update a running session.
 
+DSH refuses to install a bundle that is already installed (`already-installed`).
+To switch to a different checkout or package source, **Remove** the bundle first
+and then add it again.
+
 ### Remove
 
 In **Plugins**, open the **Superpowers** bundle and choose **Remove**. This
@@ -163,6 +177,9 @@ the skills and bootstrap from the profile; turn it **On** again to restore them.
   `/superpowers-<name>`.
 - **The `/` menu is empty of Superpowers skills:** the session's agent preset may
   not mount `dsh-tool-skill`; see the preset limitation below.
+- **Install or activation refused as incompatible:** the running DSH version is
+  outside the bundle's `engines.dsh` range (`^0.3.0-rc.3`). Upgrade DSH to 0.3.x
+  or newer, or use a bundle revision that declares support for your runtime.
 
 ### Other profiles
 
@@ -195,8 +212,9 @@ colon, so use `superpowers-<name>` (for example,
   an integration layer for this repository, not a standalone npm tarball.
 - **Preset dependency.** The `standard`, `ptc`, and `cordis` presets mount
   `dsh-tool-skill`, so the catalog, `skill` tool, and `/superpowers-<name>`
-  gesture work. The `minimal` preset does not; it has no skill catalog, tool, or
-  gesture, even though the bootstrap section is still injected.
+  gesture work. The `minimal` and `chat` presets do not; they have no skill
+  catalog, tool, or gesture, even though the bootstrap section is still injected.
 - **Optional DSH tools.** The mapping covers the common actions (files, shell,
-  search, subagents, todos, skills). DSH-only tools such as goals, schedules,
-  worktrees, and Team tasks are listed as optional extensions, not requirements.
+  search, subagents, todos, skills) and the current DSH 0.3 tool names. DSH-only
+  tools such as goals, schedules, worktrees, Team tasks, plugin management, and
+  `cordis_inspect` are listed as optional extensions, not requirements.
