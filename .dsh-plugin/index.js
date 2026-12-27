@@ -1,5 +1,5 @@
 /**
- * DSH Host half of the Superpowers bundle (DSH 0.3.x).
+ * DSH Host half of the Superpowers bundle (DSH 0.4.x).
  *
  * It registers every skills/<name>/SKILL.md as a runtime DSH skill under a
  * `superpowers-` prefix and adds the using-superpowers bootstrap as an

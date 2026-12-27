@@ -132,8 +132,8 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 
 ### DeepSeek Harness (DSH)
 
-Superpowers ships as a DSH bundle in `.dsh-plugin/`, targeting **DSH 0.3.x**
-(`engines.dsh: ^0.3.0-rc.3`).
+Superpowers ships as a DSH bundle in `.dsh-plugin/`, targeting **DSH 0.4.x**
+(`engines.dsh: ^0.4.0-rc.1`).
 
 1. Clone the `dsh` branch (or use an existing checkout of it):
 

@@ -54,8 +54,8 @@ registry. It must live beside the repository's `skills/` directory.
 
 ### Prerequisites
 
-- **DSH 0.3.0-rc.3 or newer** (tested against DSH 0.3.0-rc.4). The bundle declares
-  `engines.dsh: ^0.3.0-rc.3`, so DSH refuses to install or activate it on an
+- **DSH 0.4.0-rc.1 or newer** (tested against DSH 0.4.0-rc.1). The bundle declares
+  `engines.dsh: ^0.4.0-rc.1`, so DSH refuses to install or activate it on an
   incompatible runtime.
 - DSH Desktop with the **Plugins** page, or the `dsh` CLI for another profile.
   The install applies to the current profile (`desktop` by default).
@@ -178,7 +178,7 @@ the skills and bootstrap from the profile; turn it **On** again to restore them.
 - **The `/` menu is empty of Superpowers skills:** the session's agent preset may
   not mount `dsh-tool-skill`; see the preset limitation below.
 - **Install or activation refused as incompatible:** the running DSH version is
-  outside the bundle's `engines.dsh` range (`^0.3.0-rc.3`). Upgrade DSH to 0.3.x
+  outside the bundle's `engines.dsh` range (`^0.4.0-rc.1`). Upgrade DSH to 0.4.x
   or newer, or use a bundle revision that declares support for your runtime.
 
 ### Other profiles
@@ -215,6 +215,7 @@ colon, so use `superpowers-<name>` (for example,
   gesture work. The `minimal` and `chat` presets do not; they have no skill
   catalog, tool, or gesture, even though the bootstrap section is still injected.
 - **Optional DSH tools.** The mapping covers the common actions (files, shell,
-  search, subagents, todos, skills) and the current DSH 0.3 tool names. DSH-only
-  tools such as goals, schedules, worktrees, Team tasks, plugin management, and
-  `cordis_inspect` are listed as optional extensions, not requirements.
+  search, subagents, task tracking, skills) and the current DSH 0.4 tool names.
+  DSH-only tools such as Timeline, goals, schedules, worktrees, Team tasks,
+  plugin management, and `cordis_inspect` are listed as optional extensions, not
+  requirements.

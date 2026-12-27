@@ -82,7 +82,7 @@ test('bundle manifest declares a DSH patch, compatibility, and display resources
   assert.equal(pkg.dsh.manifestVersion, 1)
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.ok(existsSync(resolve(pluginDir, pkg.dsh.bundle.patch)))
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.3')
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.1')
   assert.equal(typeof pkg.engines.node, 'string')
   assert.equal(pkg.icon, './icon.svg')
   assert.equal(pkg.exports['./icon'], './icon.svg')
@@ -179,20 +179,27 @@ test('the installed tool-mapping reference exists and names the real DSH tools',
   )
   for (const tool of [
     'read', 'write', 'edit', 'apply_patch', 'bash', 'grep', 'glob', 'web_search',
-    'web_fetch', 'subagent', 'subagent_fork', 'subagent_oar', 'workflow', 'send_message',
+    'web_fetch', 'subagent', 'subagent_fork', 'subagent_claude_code', 'subagent_oar', 'send_message',
     'wait_agent', 'list_agents', 'interrupt_agent', 'job_list', 'job_output', 'job_kill',
     'terminal_open', 'terminal_send', 'terminal_read', 'terminal_list', 'terminal_signal',
-    'terminal_close', 'todo_write', 'skill', 'ask_user_question', 'present',
+    'terminal_close', 'user_terminal_list', 'user_terminal_read', 'todo_write',
+    'timeline_tree', 'timeline_tasks', 'timeline_pull', 'timeline_read', 'timeline_reply',
+    'skill', 'ask_user_question', 'present',
     'enter_worktree', 'exit_worktree', 'create_goal', 'schedule_create',
     'team_task_create', 'plugin_manager', 'cordis_inspect',
+    'list_session', 'list_workspace', 'session_send_message', 'session_search',
+    'document_render', 'lsp', 'list_mcp_resources', 'load_workspace_dependencies',
+    'str_replace_editor', 'im_send',
   ]) {
     assert.match(mapping, new RegExp('`' + tool + '`'), `mapping is missing ${tool}`)
   }
-  for (const removed of ['propose_action', 'subagent_claude_code', 'create_worktree', 'cordis_inspect_list', 'cordis_inspect_query', 'working_directory']) {
+  for (const removed of ['workflow', 'propose_action', 'create_worktree', 'cordis_inspect_list', 'cordis_inspect_query', 'working_directory']) {
     assert.equal(mapping.includes('`' + removed + '`'), false, `mapping still names removed tool ${removed}`)
   }
   assert.match(mapping, /`run_code`/u)
   assert.match(mapping, /action-card/u)
+  assert.match(mapping, /Timeline bundle/u)
+  assert.match(mapping, /replaces `todo_write`/u)
   assert.match(mapping, /superpowers:<name>/u)
   assert.match(mapping, /superpowers-<name>/u)
   assert.match(mapping, /\/superpowers-<name>/u)
