@@ -82,7 +82,7 @@ test('bundle manifest declares a DSH patch, compatibility, and display resources
   assert.equal(pkg.dsh.manifestVersion, 1)
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.ok(existsSync(resolve(pluginDir, pkg.dsh.bundle.patch)))
-  assert.equal(pkg.engines.dsh, '^0.4.0-rc.1')
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.2')
   assert.equal(typeof pkg.engines.node, 'string')
   assert.equal(pkg.icon, './icon.svg')
   assert.equal(pkg.exports['./icon'], './icon.svg')

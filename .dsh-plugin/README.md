@@ -1,6 +1,6 @@
 # Superpowers for DeepSeek Harness (DSH)
 
-This bundle targets **DSH 0.4.x** (`engines.dsh: ^0.4.0-rc.1`) and brings the
+This bundle targets **DSH 0.4.x** (`engines.dsh: ^0.4.0-rc.2`) and brings the
 Superpowers skill library to DSH with Claude Code-style namespaced skills:
 
 - **Every skill is registered as `/superpowers-<name>`.** Type `/` and pick
